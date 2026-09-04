@@ -1,15 +1,3 @@
 .shared-starfield { inset: 0; overflow: hidden; pointer-events: none; position: fixed; z-index: 0; }
 .shared-starfield i { animation: sharedStarPulse 4s ease-in-out var(--delay) infinite alternate; background: #fff; border-radius: 50%; box-shadow: 0 0 7px rgba(143,183,246,.9); height: var(--size); left: var(--x); opacity: .35; position: absolute; top: var(--y); width: var(--size); }
 @keyframes sharedStarPulse { 0%, 100% { opacity: .2; transform: scale(.8); } 50% { opacity: .9; transform: scale(1.35); } }
-.shooting-star { animation: shootAcross var(--duration) linear forwards; background: linear-gradient(90deg, transparent, rgba(143,183,246,.1) 18%, rgba(255,255,255,.8) 78%, #fff); border-radius: 999px; box-shadow: 0 0 10px #8fb7f6; height: 2px; left: var(--x); opacity: 0; position: absolute; top: var(--y); transform: rotate(var(--angle)); transform-origin: right center; width: var(--trail); }
-.shooting-star::after { background: radial-gradient(circle, #fff 0 25%, rgba(143,183,246,.9) 45%, transparent 72%); border-radius: 50%; box-shadow: 0 0 8px #fff; content: ''; height: 5px; position: absolute; right: -2px; top: -1.5px; width: 5px; }
-@keyframes shootAcross {
-  0% { opacity: 0; transform: rotate(var(--angle)) translate(0, 0) scaleX(.2); }
-  10% { opacity: .95; transform: rotate(var(--angle)) translate(calc(var(--distance) * -.1), calc(var(--curve) * .18)) scaleX(.38); }
-  30% { opacity: .95; transform: rotate(var(--angle)) translate(calc(var(--distance) * -.3), calc(var(--curve) * .62)) scaleX(.62); }
-  50% { opacity: .9; transform: rotate(var(--angle)) translate(calc(var(--distance) * -.5), var(--curve)) scaleX(.82); }
-  70% { opacity: .72; transform: rotate(var(--angle)) translate(calc(var(--distance) * -.7), calc(var(--curve) * .62)) scaleX(.94); }
-  88% { opacity: .42; transform: rotate(var(--angle)) translate(calc(var(--distance) * -.88), calc(var(--curve) * .24)) scaleX(1); }
-  100% { opacity: 0; transform: rotate(var(--angle)) translate(calc(var(--distance) * -1), 0) scaleX(1); }
-}
-@media (prefers-reduced-motion: reduce) { .shooting-star { animation: none; display: none; } }

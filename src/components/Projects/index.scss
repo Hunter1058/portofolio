@@ -1,4 +1,4 @@
-.projects-page { background: #0d1420; color: #f4f7fb; min-height: 100vh; position: relative; }
+.projects-page { background: #152238; color: #f4f7fb; min-height: 100vh; position: relative; }
 .projects-page > *:not(.shared-starfield) { position: relative; z-index: 1; }
 .projects-shell { margin: auto; max-width: 1120px; padding: 65px 32px 120px; }
 .projects-hero { border-bottom: 1px solid rgba(244,247,251,.2); padding: 55px 0 85px; }
@@ -6,7 +6,7 @@
 .projects-hero h1 span { color: #8fb7f6; }
 .projects-hero > p:not(.eyebrow) { color: #c1ccda; font-size: 1.8rem; line-height: 1.6; max-width: 570px; }
 .project-catalog { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); padding-top: 70px; }
-.catalog-card { background: #172437; border: 1px solid rgba(143,183,246,.2); color: #f4f7fb; cursor: pointer; min-height: 330px; padding: 28px; text-align: left; transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease; }
+.catalog-card { background: #203451; border: 1px solid rgba(143,183,246,.2); color: #f4f7fb; cursor: pointer; min-height: 330px; padding: 28px; text-align: left; transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease; }
 .catalog-card:nth-child(2n) { background: #18202c; }
 .catalog-card:hover { border-color: #8fb7f6; box-shadow: 0 20px 45px rgba(0,0,0,.3); transform: translateY(-8px); }
 .catalog-number, .catalog-type, .catalog-date { color: #f4d44d; font-size: 1rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
@@ -16,7 +16,7 @@
 .catalog-date { display: block; margin-top: 30px; }
 .catalog-date b { color: #8fb7f6; font-size: 1.5rem; margin-left: 8px; }
 .project-modal-backdrop { align-items: center; background: rgba(3,7,13,.8); display: flex; inset: 0; justify-content: center; padding: 25px; position: fixed !important; z-index: 5 !important; }
-.project-modal { background: #172437; border: 1px solid rgba(143,183,246,.6); box-shadow: 0 25px 80px rgba(0,0,0,.5); max-width: 620px; padding: 48px; position: relative; width: 100%; }
+.project-modal { background: #203451; border: 1px solid rgba(143,183,246,.6); box-shadow: 0 25px 80px rgba(0,0,0,.5); max-width: 620px; padding: 48px; position: relative; width: 100%; }
 .project-modal h2 { color: #8fb7f6; font-size: clamp(3rem, 6vw, 5rem); margin: 22px 0; }
 .project-modal > p:not(.eyebrow) { color: #c1ccda; font-size: 1.5rem; line-height: 1.7; }
 .modal-close { background: transparent; border: 0; color: #f4f7fb; cursor: pointer; font-size: 3rem; line-height: 1; position: absolute; right: 20px; top: 15px; }

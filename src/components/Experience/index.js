@@ -55,7 +55,7 @@ const Experience = () => {
             <section className="resume-hero reveal is-visible">
                 <p className="eyebrow">Work experience · Resume</p>
                 <h1>The work behind<br /><span>the work.</span></h1>
-                <p>Information Systems student and technical builder focused on helping teams clarify needs, coordinate implementation, and deliver useful products and systems.</p>
+                <p>Information Systems student focused on technical project and product management, technology risk, and implementation consulting.</p>
                 <div className="resume-contact"><a href="mailto:hunterpotter1058@gmail.com">hunterpotter1058@gmail.com</a><a href="https://www.linkedin.com/in/hpotter0" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/Hunter1058" target="_blank" rel="noreferrer">GitHub ↗</a></div>
             </section>
             <section className="resume-section">
@@ -64,10 +64,10 @@ const Experience = () => {
             </section>
             <section className="resume-section resume-grid">
                 <div><div className="resume-label">02 / Education</div><h2>Brigham Young University</h2><p>Bachelor of Science · Information Systems</p><p>Coursework and practice across software development, databases, data visualization, systems analysis, and user-centered product work.</p></div>
-                <div><div className="resume-label">03 / Working toolkit</div><div className="resume-capabilities"><span>React</span><span>Python</span><span>JavaScript</span><span>SQL / MySQL</span><span>Dremio</span><span>AWS</span><span>Docker</span><span>Linux</span><span>Tableau</span><span>Figma</span><span>Git</span><span>WordPress</span></div></div>
+                <div><div className="resume-label">03 / Working toolkit</div><div className="resume-capabilities"><span>Monday.com</span><span>SCRUM</span><span>Agile management</span><span>Project scoping</span><span>Stakeholder communication</span><span>User research</span><span>Quality assurance</span><span>Risk awareness</span><span>React</span><span>SQL / MySQL</span><span>Dremio</span><span>AWS</span><span>Docker</span><span>Linux</span><span>Figma</span><span>Git</span><span>WordPress</span></div></div>
             </section>
             <section className="resume-section resume-projects">
-                <div className="resume-label">04 / Selected delivery work</div>
+                <div className="resume-label">04 / Project + product work</div>
                 <div><article><h2>Alumni data experience</h2><p>React migration and data-backed dashboards for event planning, financial reporting, and chapter analytics.</p></article><article><h2>Personal infrastructure lab</h2><p>Linux home server with Docker, multiple active environments, media and game services, and a centralized dashboard.</p></article></div>
             </section>
         </div>

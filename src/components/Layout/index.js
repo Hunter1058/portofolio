@@ -17,9 +17,9 @@ const Layout = () => {
         return () => observer.disconnect();
     }, []);
     const skillGroups = [
-        { label: 'Build + communicate', skills: ['React', 'Python', 'JavaScript', 'Git'] },
-        { label: 'Understand data', skills: ['SQL', 'MySQL', 'Dremio', 'Tableau'] },
-        { label: 'Implement systems', skills: ['AWS', 'Docker', 'Linux', 'WordPress'] },
+        { label: 'Plan + lead', skills: ['Monday.com', 'SCRUM', 'Agile management', 'Project scoping'] },
+        { label: 'Manage delivery', skills: ['Stakeholder communication', 'User research', 'Quality assurance', 'Risk awareness'] },
+        { label: 'Understand systems', skills: ['React', 'SQL / MySQL', 'Dremio', 'AWS', 'Docker', 'Linux', 'WordPress'] },
     ];
 
     return (
@@ -32,8 +32,8 @@ const Layout = () => {
                     <div className="hero-copy">
                         <p className="eyebrow">Information Systems student · BYU Marriott School of Business</p>
                         <h1>Helping teams turn<br /><em>complex systems</em> into progress.</h1>
-                        <p className="hero-intro">I&apos;m Hunter Potter — a technical builder preparing for project and product management, technical consulting, and implementation work.</p>
-                        <div className="role-list"><span>PROJECT DELIVERY</span><span>PRODUCT THINKING</span><span>TECHNICAL CONSULTING</span></div>
+                        <p className="hero-intro">I&apos;m Hunter Potter — an Information Systems student preparing for technical project and product management, technology risk, and implementation consulting.</p>
+                        <div className="role-list"><span>PROJECT MANAGEMENT</span><span>PRODUCT DELIVERY</span><span>TECHNOLOGY RISK + IMPLEMENTATION</span></div>
                         <div className="hero-actions">
                             <a className="button button-primary" href="#work">See what I&apos;ve built <FontAwesomeIcon icon={faArrowDown} /></a>
                             <a className="text-link" href="mailto:hunterpotter1058@gmail.com">Let&apos;s talk <span>↗</span></a>
@@ -53,7 +53,7 @@ const Layout = () => {
                 <section className="skills-section reveal" aria-labelledby="skills-heading">
                     <div className="section-label"><span>01</span> How I contribute</div>
                     <div className="skills-content">
-                        <h2 id="skills-heading">A practical toolkit for <span>better decisions.</span></h2>
+                        <h2 id="skills-heading">A practical toolkit for <span>confident delivery.</span></h2>
                         <div className="skill-groups">
                             {skillGroups.map((group) => <div className="skill-group" key={group.label}><span className="skill-group-label">{group.label}</span><div>{group.skills.map((skill) => <span className="skill-pill" key={skill}>{skill}</span>)}</div></div>)}
                         </div>
@@ -63,8 +63,8 @@ const Layout = () => {
                 <section className="intro-section reveal" id="story">
                     <div className="section-label"><span>02</span> How I think</div>
                     <div>
-                        <h2>Technical enough to build it. Curious enough to understand <span>what the team needs.</span></h2>
-                        <p className="body-copy">I bring together React development, SQL and database work, cloud infrastructure, and user research to move work from an ambiguous need toward a useful implementation. At BYU Alumni Relations, I helped lead the initiation and ongoing process of a site redesign and migration for 500+ users across 160 chapters, using user interviews, a Qualtrics survey, and Monday.com planning to shape and track the work.</p>
+                        <h2>Technical enough to understand the system. Structured enough to move <span>the work forward.</span></h2>
+                        <p className="body-copy">I bring together project planning, stakeholder communication, user research, quality assurance, and technical context to help teams move from an ambiguous need toward a lower-risk implementation. At BYU Alumni Relations, I helped lead the initiation and ongoing process of a site redesign and migration for 500+ users across 160 chapters, using user interviews, a Qualtrics survey, and Monday.com planning to shape and track the work.</p>
                         <a className="text-link" href="https://www.linkedin.com/in/hpotter0" target="_blank" rel="noreferrer">More on LinkedIn <FontAwesomeIcon icon={faArrowUpRightFromSquare} /></a>
                     </div>
                 </section>
@@ -72,26 +72,26 @@ const Layout = () => {
                 <section className="work-section reveal" id="work">
                     <div className="section-heading">
                         <div className="section-label"><span>03</span> Selected delivery work</div>
-                        <p>Examples of translating needs into systems, interfaces, and shipped experiences.</p>
+                        <p>Examples of translating needs into scoped projects, tested implementations, and shipped experiences.</p>
                     </div>
                     <div className="project-grid">
                         <article className="project-card project-featured">
                             <div className="project-visual dashboard-visual"><div className="window-bar"><i /><i /><i /></div><div className="chart chart-a" /><div className="chart chart-b" /><div className="mini-panel" /></div>
-                            <div className="project-meta"><span>01 / Product + Frontend</span><span>2025 — now</span></div>
+                            <div className="project-meta"><span>01 / Product implementation</span><span>2025 — now</span></div>
                             <h3>Making chapter data easier to act on.</h3>
                             <p>Helping lead a user-informed React migration for 500+ people across 160 alumni chapters, including a streamlined scholarship review workflow that replaced emailed spreadsheets.</p>
                             <div className="tag-row"><span>React</span><span>MySQL</span><span>Dremio</span></div>
                         </article>
                         <article className="project-card project-dark">
                             <div className="project-visual server-visual"><div className="server-rack"><i /><i /><i /><i /></div><div className="server-orbit" /></div>
-                            <div className="project-meta"><span>02 / Infrastructure</span><span>2026</span></div>
+                            <div className="project-meta"><span>02 / Technical risk awareness</span><span>2026</span></div>
                             <h3>Understanding infrastructure, hands-on.</h3>
                             <p>Architected a Linux home server with Docker, multiple active environments, a media server, game server, and centralized dashboard.</p>
                             <div className="tag-row"><span>Docker</span><span>Linux</span><span>AWS</span></div>
                         </article>
                         <article className="project-card project-small">
                             <div className="project-icon"><FontAwesomeIcon icon={faCode} /></div>
-                            <div className="project-meta"><span>03 / Client delivery</span><span>2025</span></div>
+                            <div className="project-meta"><span>03 / Implementation consulting</span><span>2025</span></div>
                             <h3>From client brief to shipped site.</h3>
                             <p>As product manager, owned QA and helped set click-through and SEO goals for a remote client’s WordPress launch, reaching at least 95/100 in Screaming Frog.</p>
                             <div className="tag-row"><span>WordPress</span><span>Figma</span><span>SEO</span></div>
@@ -100,7 +100,7 @@ const Layout = () => {
                 </section>
 
                 <section className="experience-section reveal">
-                    <div className="section-label"><span>04</span> Experience in delivery</div>
+                    <div className="section-label"><span>04</span> Project + product practice</div>
                     <div className="experience-list">
                         <div className="experience-item"><span className="experience-date">NOV 2025 — NOW</span><div><h3>Web Developer <small>BYU Alumni Relations</small></h3><p>Helped scope and coordinate a user-informed redesign and migration, streamlining scholarship review and automating data cleaning.</p></div></div>
                         <div className="experience-item"><span className="experience-date">SEP — DEC 2025</span><div><h3>Technical Product Manager Intern <small>Into the Doctors Lounge</small></h3><p>Owned QA, set click-through and SEO goals, and communicated remotely with a client to launch a functioning WordPress site.</p></div></div>

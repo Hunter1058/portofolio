@@ -115,7 +115,8 @@ h2 span { color: var(--blue); }
 .contact-section { background: #101c2d; color: var(--ink); margin: 0 -32px; min-height: 490px; padding: 100px 14%; position: relative; }
 .contact-mark { font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 4rem; font-weight: 800; left: 5%; letter-spacing: -.04em; position: absolute; top: 6%; }
 .contact-section .eyebrow { color: var(--blue); }
-.button-light { background: var(--yellow); color: var(--ink); }
+.button-light { background: var(--yellow); color: #152238; }
+.contact-email { font-weight: 800; }
 .button-light:hover { background: var(--blue); }
 .contact-footer { align-items: center; bottom: 28px; color: #879690; display: flex; font-size: 1rem; justify-content: space-between; left: 5%; position: absolute; right: 5%; }
 .contact-footer div { display: flex; gap: 15px; }

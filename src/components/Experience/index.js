@@ -1,7 +1,7 @@
 import './index.scss';
 import { useEffect } from 'react';
-import logo from '../../assets/images/mylogo.png';
 import Starfield from '../Starfield';
+import Navigation from '../Navigation';
 
 const roles = [
     {
@@ -47,10 +47,7 @@ const Experience = () => {
     return (
     <main className="resume-page">
         <Starfield />
-        <header className="resume-topbar">
-            <a className="brand" href="/" aria-label="Hunter Potter home"><img src={logo} alt="" /><span>Hunter Potter<span className="brand-dot">.</span></span></a>
-            <a className="text-link" href="/">Back to portfolio <span>↗</span></a>
-        </header>
+        <Navigation className="resume-topbar" />
         <div className="resume-shell">
             <section className="resume-hero reveal is-visible">
                 <p className="eyebrow">Work experience · Resume</p>

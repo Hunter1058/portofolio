@@ -3,8 +3,8 @@ import { useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowDown, faArrowUpRightFromSquare, faCode } from '@fortawesome/free-solid-svg-icons';
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
-import logo from '../../assets/images/mylogo.png';
 import Starfield from '../Starfield';
+import Navigation from '../Navigation';
 
 const Layout = () => {
     useEffect(() => {
@@ -25,23 +25,7 @@ const Layout = () => {
     return (
         <main className="portfolio">
             <Starfield />
-            <header className="topbar">
-                <a className="brand" href="#top" aria-label="Hunter Potter home">
-                    <img src={logo} alt="" />
-                    <span>Hunter Potter<span className="brand-dot">.</span></span>
-                </a>
-                <nav className="topnav" aria-label="Main navigation">
-                    <a href="#work">Work</a>
-                    <a href="/projects">Projects</a>
-                    <a href="/about">About</a>
-                    <a href="/experience">Resume</a>
-                    <a href="#story">Story</a>
-                    <a href="#contact">Contact</a>
-                </nav>
-                <a className="availability" href="mailto:hunterpotter1058@gmail.com">
-                    <span className="status-dot" /> Open to opportunities
-                </a>
-            </header>
+            <Navigation className="topbar" />
 
             <div className="page">
                 <section className="hero" id="top">
@@ -126,7 +110,7 @@ const Layout = () => {
 
                 <section className="contact-section" id="contact">
                     <div className="contact-mark">Hunter Potter<span>.</span></div>
-                    <div><p className="eyebrow">Looking for a systems thinker?</p><h2>Let&apos;s make<br /><em>something work.</em></h2><a className="button button-light" href="mailto:hunterpotter1058@gmail.com">hunterpotter1058@gmail.com <span>↗</span></a></div>
+                    <div><p className="eyebrow">Looking for a systems thinker?</p><h2>Let&apos;s make<br /><em>something work.</em></h2><a className="button button-light contact-email" href="mailto:hunterpotter1058@gmail.com">hunterpotter1058@gmail.com <span>↗</span></a></div>
                     <div className="contact-footer"><span>© 2026 Hunter Potter</span><span>Built with curiosity in Provo, UT</span><div><a href="https://github.com/Hunter1058" aria-label="GitHub"><FontAwesomeIcon icon={faGithub} /></a><a href="https://www.linkedin.com/in/hpotter0" aria-label="LinkedIn"><FontAwesomeIcon icon={faLinkedin} /></a></div></div>
                 </section>
             </div>

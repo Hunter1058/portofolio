@@ -1,15 +1,12 @@
 import './App.scss';
-import { Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
+import Experience from './components/Experience';
+import About from './components/About';
+import Projects from './components/Projects';
 
 function App() {
-  return (
-    <>
-    <Routes>
-      <Route path="/" element={<Layout />} />
-    </Routes>
-    </>
-  );
+  const pages = { '/experience': <Experience />, '/about': <About />, '/projects': <Projects /> };
+  return pages[window.location.pathname] || <Layout />;
 }
 
 export default App;

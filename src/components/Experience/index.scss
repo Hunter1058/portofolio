@@ -1,4 +1,4 @@
-.resume-page { background: #0d1420; color: #f4f7fb; min-height: 100vh; }
+.resume-page { background: #152238; color: #f4f7fb; min-height: 100vh; }
 .resume-page .reveal { opacity: 0; transform: translateY(42px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
 .resume-page .reveal.is-visible { opacity: 1; transform: translateY(0); }
 .resume-topbar { align-items: center; display: flex; justify-content: space-between; margin: auto; max-width: 1240px; padding: 28px 32px; }
@@ -6,7 +6,7 @@
 .resume-hero { border-bottom: 1px solid rgba(244,247,251,.2); padding-bottom: 90px; }
 .resume-hero h1 { font-size: clamp(5rem, 9vw, 9rem); margin: 25px 0; }
 .resume-hero h1 span { color: #8fb7f6; }
-.resume-hero > p:not(.eyebrow) { color: #c1ccda; font-size: 1.8rem; line-height: 1.6; max-width: 620px; }
+.resume-hero > p:not(.eyebrow) { color: #d0d9e5; font-size: 1.8rem; line-height: 1.6; max-width: 620px; }
 .resume-contact { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 35px; }
 .resume-contact a { color: #f4d44d; font-size: 1.2rem; }
 .resume-section { border-bottom: 1px solid rgba(244,247,251,.2); display: grid; gap: 12%; grid-template-columns: 1fr 2.6fr; padding: 95px 0; }

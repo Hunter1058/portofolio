@@ -31,9 +31,9 @@ const Layout = () => {
                 <section className="hero" id="top">
                     <div className="hero-copy">
                         <p className="eyebrow">Information Systems student · BYU Marriott School of Business</p>
-                        <h1>Helping teams turn<br /><em>complex systems</em> into progress.</h1>
-                        <p className="hero-intro">I&apos;m Hunter Potter — a technical builder preparing for project and product management, technical consulting, and implementation work.</p>
-                        <div className="role-list"><span>PROJECT DELIVERY</span><span>PRODUCT THINKING</span><span>TECHNICAL CONSULTING</span></div>
+                        <h1>Designing<br /><em>Solutions</em></h1>
+                        <p className="hero-intro">I&apos;m Hunter Potter a technical builder preparing for deploying business solutions in project and product management, technical consulting, and implementation work.</p>
+                        <div className="role-list"><span>PROJECT DELIVERY |</span><span> PRODUCT THINKING |</span><span> TECHNICAL CONSULTING</span></div>
                         <div className="hero-actions">
                             <a className="button button-primary" href="#work">See what I&apos;ve built <FontAwesomeIcon icon={faArrowDown} /></a>
                             <a className="text-link" href="mailto:hunterpotter1058@gmail.com">Let&apos;s talk <span>↗</span></a>
@@ -63,7 +63,7 @@ const Layout = () => {
                 <section className="intro-section reveal" id="story">
                     <div className="section-label"><span>02</span> How I think</div>
                     <div>
-                        <h2>Technical enough to build it. Curious enough to understand <span>what the team needs.</span></h2>
+                        <h2>Technical enough to build it. Curious enough to understand <span>the real problem.</span></h2>
                         <p className="body-copy">I bring together React development, SQL and database work, cloud infrastructure, and user research to move work from an ambiguous need toward a useful implementation. At BYU Alumni Relations, I helped lead the initiation and ongoing process of a site redesign and migration for 500+ users across 160 chapters, using user interviews, a Qualtrics survey, and Monday.com planning to shape and track the work.</p>
                         <a className="text-link" href="https://www.linkedin.com/in/hpotter0" target="_blank" rel="noreferrer">More on LinkedIn <FontAwesomeIcon icon={faArrowUpRightFromSquare} /></a>
                     </div>

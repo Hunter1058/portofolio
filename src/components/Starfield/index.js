@@ -38,7 +38,7 @@ const Starfield = () => {
             const angle = -70 + Math.random() * 140;
             const distance = 25 + Math.random() * 75;
             const curve = -140 + Math.random() * 280;
-            const duration = .9 + Math.random() * 1.6;
+            const duration = distance / 55;
             const trail = 42 + Math.random() * 48;
             active.push({ id, ...position, angle, distance, curve, duration, trail });
             setShootingStars([...active]);
@@ -50,7 +50,7 @@ const Starfield = () => {
             }, duration * 1000);
             removalTimers.add(removalTimer);
         };
-        const interval = window.setInterval(launch, 2000);
+        const interval = window.setInterval(launch, 4000);
         return () => {
             mounted = false;
             window.clearInterval(interval);

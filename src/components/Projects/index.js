@@ -1,21 +1,69 @@
 import './index.scss';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import projects from '../../data/projects';
 import Starfield from '../Starfield';
 import Navigation from '../Navigation';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faCloud, faServer, faLaptopCode, faCalendarDays } from '@fortawesome/free-solid-svg-icons';
 
-const projects = [
-    { title: 'Alumni data experience', date: '2025 — present', type: 'Product delivery', description: 'A user-informed redesign and migration that made core workflows easier to navigate.', details: 'Helped lead the initiation and ongoing process of a React migration for 500+ users across 160 chapters. Outlined project scope and weekly progress plans, used Monday.com to coordinate work, and gathered user input through legacy-site interviews and a Qualtrics survey. The work helped replace an emailed-Excel scholarship workflow with on-site essay review, shared notes, allocation guidance, and automated data cleaning.' },
-    { title: 'Personal infrastructure lab', date: '2026', type: 'Systems thinking', description: 'A hands-on home server for learning how reliable systems behave.', details: 'Architected a Linux home server with Docker, multiple active environments, a media server, game server, and centralized dashboard.' },
-    { title: 'Doctors Lounge website', date: '2025', type: 'Client implementation', description: 'A remote team project translating a consulting business vision into a functioning site.', details: 'Served as product manager and owned quality assurance for a WordPress website built for a medical residency consulting business. Set goals for click-through to key pages, checkout, and SEO, then worked remotely with the client to present a finished site that met their needs. The site reached at least 95/100 in Screaming Frog SEO scoring.' },
-    { title: 'Real-time chapter tracking', date: '2025 — present', type: 'Data-informed operations', description: 'Data-backed tools that help distributed teams see what is happening.', details: 'Connected operational data sources and designed interfaces that make reporting and chapter activity easier to act on.' },
-];
+const projectIcons = [faLaptopCode, faServer, faLaptopCode, faCloud, faCalendarDays];
+const ProjectPreview = ({ project }) => <div className={`catalog-preview preview-${projects.indexOf(project) % 4}`} aria-hidden="true"><span className="preview-grid" /><FontAwesomeIcon icon={projectIcons[projects.indexOf(project)]} /><span className="preview-label">{project.tags[0]} / {project.tags[1]}</span></div>;
+
 
 const Projects = () => {
     const [selected, setSelected] = useState(null);
-    useEffect(() => { if (!selected) return undefined; const close = (event) => event.key === 'Escape' && setSelected(null); document.addEventListener('keydown', close); return () => document.removeEventListener('keydown', close); }, [selected]);
-    return <main className="projects-page"><Starfield /><Navigation className="simple-topbar" /><div className="projects-shell">
-        <section className="projects-hero"><p className="eyebrow">Projects · A working archive</p><h1>Work that moves<br /><span>from need to useful.</span></h1><p>A growing catalog of client work, implementations, and systems built to solve a real problem.</p></section>
-        <section className="project-catalog" aria-label="Project catalog">{projects.map((project, index) => <button className="catalog-card reveal is-visible" key={project.title} onClick={() => setSelected(project)}><span className="catalog-number">0{index + 1}</span><span className="catalog-type">{project.type}</span><h2>{project.title}</h2><p>{project.description}</p><span className="catalog-date">{project.date} <b>↗</b></span></button>)}</section>
-    </div>{selected && <div className="project-modal-backdrop" role="presentation" onClick={() => setSelected(null)}><section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setSelected(null)} aria-label="Close project details">×</button><p className="eyebrow">{selected.type} · {selected.date}</p><h2 id="project-title">{selected.title}</h2><p>{selected.details}</p><div className="tag-row"><span>Understand</span><span>Implement</span><span>Improve</span></div></section></div>}</main>;
+    const [query, setQuery] = useState('');
+    const [category, setCategory] = useState('All projects');
+    const categories = ['All projects', ...new Set(projects.map((project) => project.type))];
+    const visibleProjects = projects.filter((project) => (category === 'All projects' || project.type === category) && [project.title, project.description, ...project.tags].join(' ').toLowerCase().includes(query.toLowerCase()));
+    const dialogRef = useRef(null);
+    useEffect(() => {
+        if (!selected) return undefined;
+        const previousFocus = document.activeElement;
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        dialogRef.current.querySelector('button').focus();
+        const handleKey = (event) => {
+            if (event.key === 'Escape') setSelected(null);
+            if (event.key === 'Tab') {
+                const controls = dialogRef.current.querySelectorAll('button, a[href]');
+                const first = controls[0];
+                const last = controls[controls.length - 1];
+                if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+                else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+            }
+        };
+        document.addEventListener('keydown', handleKey);
+        return () => {
+            document.removeEventListener('keydown', handleKey);
+            document.body.style.overflow = previousOverflow;
+            previousFocus?.focus();
+        };
+    }, [selected]);
+    return <main className="projects-page">
+        <Starfield /><Navigation className="simple-topbar" />
+        <div className="projects-shell">
+            <section className="projects-hero"><p className="eyebrow">The project collection</p><h1>Built. Tested.<br /><span>Always learning.</span></h1><p>Browse client work, cloud labs, and experiments. Open a project to see the context, tools, and work behind it.</p></section>
+            <div className="catalog-toolbar">
+                <label className="catalog-search">Search projects<input type="search" placeholder="Try AWS, Python, or React" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
+                <label className="catalog-filter">Browse by category<select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item}>{item}</option>)}</select></label>
+            </div>
+            <p className="catalog-count" role="status">{visibleProjects.length} of {projects.length} projects · Select a card to explore</p>
+            <section className="project-catalog" aria-label="Project catalog">
+                {visibleProjects.map((project) => <button className="catalog-card" key={project.title} aria-haspopup="dialog" onClick={() => setSelected(project)}>
+                    <ProjectPreview project={project} />
+                    <div className="catalog-card-content"><span className="catalog-type">{project.type}</span><h2>{project.title}</h2><p>{project.description}</p><div className="catalog-tags">{project.tags.slice(0, 3).map((tag) => <span key={tag}>{tag}</span>)}</div><span className="catalog-date">{project.date}</span><span className="catalog-open">View project <span>↗</span></span></div>
+                </button>)}
+            </section>
+            {!visibleProjects.length && <p className="catalog-empty">No matching projects. Try another search or category.</p>}
+        </div>
+        {selected && <div className="project-modal-backdrop" role="presentation" onClick={() => setSelected(null)}>
+            <section className="project-modal" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="project-title" onClick={(event) => event.stopPropagation()}>
+                <button className="modal-close" onClick={() => setSelected(null)} aria-label="Close project details">×</button>
+                <ProjectPreview project={selected} />
+                <div className="modal-content"><p className="eyebrow">{selected.type} · {selected.date}</p><h2 id="project-title">{selected.title}</h2><p className="modal-summary">{selected.description}</p><h3>About the project</h3><p>{selected.details}</p><h3>Tools & skills</h3><div className="tag-row">{selected.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>{selected.url && <a className="modal-source" href={selected.url} target="_blank" rel="noreferrer">View source on GitHub ↗</a>}</div>
+            </section>
+        </div>}
+    </main>;
 };
 export default Projects;

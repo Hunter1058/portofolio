@@ -15,3 +15,15 @@ body {
 
 * { box-sizing: border-box; }
 a { color: inherit; }
+
+:root {
+  --ink: #f4f7fb;
+  --muted: #c1ccda;
+  --blue: #8fb7f6;
+  --yellow: #f4d44d;
+  --line: rgba(244, 247, 251, .24);
+}
+:focus-visible { outline: 2px solid #f4d44d; outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .about-page .reveal, .resume-page .reveal { opacity: 1; transform: none; }
+}

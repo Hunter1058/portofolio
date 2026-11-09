@@ -156,3 +156,13 @@ h2 span { color: var(--blue); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+.project-cloud { background: #203451; grid-column: 1 / -1; }
+.project-details-link { display: inline-block; margin-top: 24px; }
+.hero-photo-placeholder { border-style: solid; }
+.hero-photo-placeholder strong { max-width: 180px; text-align: center; }
+.contact-email { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .site-topbar.topbar { height: auto; padding: 22px 20px 0; }
+  .hero-actions { flex-wrap: wrap; }
+}

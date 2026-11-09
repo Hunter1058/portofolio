@@ -8,7 +8,14 @@ import Navigation from '../Navigation';
 
 const Layout = () => {
     useEffect(() => {
-        if (!('IntersectionObserver' in window)) return undefined;
+        const sectionId = window.location.hash.slice(1);
+        if (sectionId) document.getElementById(sectionId)?.scrollIntoView();
+    }, []);
+    useEffect(() => {
+        if (!('IntersectionObserver' in window)) {
+            document.querySelectorAll('.reveal').forEach((item) => item.classList.add('is-visible'));
+            return undefined;
+        }
         const revealItems = document.querySelectorAll('.reveal');
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => entry.target.classList.toggle('is-visible', entry.isIntersecting));
@@ -17,8 +24,8 @@ const Layout = () => {
         return () => observer.disconnect();
     }, []);
     const skillGroups = [
-        { label: 'Build + communicate', skills: ['React', 'Python', 'JavaScript', 'Git'] },
-        { label: 'Understand data', skills: ['SQL', 'MySQL', 'Dremio', 'Tableau'] },
+        { label: 'Build + communicate', skills: ['React', 'Python / Pandas', 'JavaScript / Node.js', 'Git'] },
+        { label: 'Understand data', skills: ['SQL / PostgreSQL', 'MySQL', 'Dremio', 'Tableau'] },
         { label: 'Implement systems', skills: ['AWS', 'Docker', 'Linux', 'WordPress'] },
     ];
 
@@ -32,20 +39,20 @@ const Layout = () => {
                     <div className="hero-copy">
                         <p className="eyebrow">Information Systems student · BYU Marriott School of Business</p>
                         <h1>Designing<br /><em>Solutions</em></h1>
-                        <p className="hero-intro">I&apos;m Hunter Potter a technical builder preparing for deploying business solutions in project and product management, technical consulting, and implementation work.</p>
-                        <div className="role-list"><span>PROJECT DELIVERY |</span><span> PRODUCT THINKING |</span><span> TECHNICAL CONSULTING</span></div>
+                        <p className="hero-intro">I&apos;m Hunter Potter, an Information Systems student building practical experience in cloud infrastructure, DevOps, and technical consulting.</p>
+                        <div className="role-list"><span>CLOUD INFRASTRUCTURE |</span><span> DEVOPS |</span><span> TECHNICAL CONSULTING</span></div>
                         <div className="hero-actions">
                             <a className="button button-primary" href="#work">See what I&apos;ve built <FontAwesomeIcon icon={faArrowDown} /></a>
                             <a className="text-link" href="mailto:hunterpotter1058@gmail.com">Let&apos;s talk <span>↗</span></a>
                         </div>
                     </div>
-                    <div className="hero-art" aria-label="Abstract illustration">
+                    <div className="hero-art" aria-label="Cloud, data, and systems">
                         <div className="orbit orbit-one" />
                         <div className="orbit orbit-two" />
                         <div className="hero-photo-placeholder">
-                            <span className="photo-placeholder-label">Professional photo</span>
-                            <strong>Coming soon</strong>
-                            <span className="photo-placeholder-hint">Drop your headshot here</span>
+                            <span className="photo-placeholder-label">Built on curiosity</span>
+                            <strong>Cloud. Data. Systems.</strong>
+                            <span className="photo-placeholder-hint">From application to infrastructure</span>
                         </div>
                     </div>
                 </section>
@@ -61,10 +68,12 @@ const Layout = () => {
                 </section>
 
                 <section className="intro-section reveal" id="story">
-                    <div className="section-label"><span>02</span> How I think</div>
+                    <div className="section-label"><span>02</span> My story</div>
                     <div>
-                        <h2>Technical enough to build it. Curious enough to understand <span>the real problem.</span></h2>
-                        <p className="body-copy">I bring together React development, SQL and database work, cloud infrastructure, and user research to move work from an ambiguous need toward a useful implementation. At BYU Alumni Relations, I helped lead the initiation and ongoing process of a site redesign and migration for 500+ users across 160 chapters, using user interviews, a Qualtrics survey, and Monday.com planning to shape and track the work.</p>
+                        <h2>Curiosity brought me here.<br /><span>People give the work purpose.</span></h2>
+                        <p className="body-copy">I&apos;m Hunter, an Information Systems student at BYU&apos;s Marriott School of Business. I enjoy understanding how things work and finding ways to make them more useful for the people who depend on them.</p>
+                        <p className="body-copy">From 2022 to 2024, I served as a volunteer representative in Fortaleza, Brazil. Learning Portuguese, mentoring others, and working with people from different backgrounds helped shape how I listen, communicate, and approach unfamiliar challenges.</p>
+                        <p className="body-copy">Back at BYU, that curiosity has taken me from helping people troubleshoot IT issues to developing websites and learning cloud infrastructure. Outside of coursework, I keep experimenting with my Linux and Docker home lab. I&apos;m still learning where that path will lead, and I&apos;m drawn to work that brings people and technology together.</p>
                         <a className="text-link" href="https://www.linkedin.com/in/hpotter0" target="_blank" rel="noreferrer">More on LinkedIn <FontAwesomeIcon icon={faArrowUpRightFromSquare} /></a>
                     </div>
                 </section>
@@ -78,16 +87,16 @@ const Layout = () => {
                         <article className="project-card project-featured">
                             <div className="project-visual dashboard-visual"><div className="window-bar"><i /><i /><i /></div><div className="chart chart-a" /><div className="chart chart-b" /><div className="mini-panel" /></div>
                             <div className="project-meta"><span>01 / Product + Frontend</span><span>2025 — now</span></div>
-                            <h3>Making chapter data easier to act on.</h3>
-                            <p>Helping lead a user-informed React migration for 500+ people across 160 alumni chapters, including a streamlined scholarship review workflow that replaced emailed spreadsheets.</p>
+                            <h3>Alumni Tools Site</h3>
+                            <p>Helping lead a user-informed React migration for 500+ people across 160 alumni chapters, integrating three data sources with MySQL and Dremio and streamlining scholarship review to replace emailed spreadsheets.</p>
                             <div className="tag-row"><span>React</span><span>MySQL</span><span>Dremio</span></div>
                         </article>
                         <article className="project-card project-dark">
                             <div className="project-visual server-visual"><div className="server-rack"><i /><i /><i /><i /></div><div className="server-orbit" /></div>
                             <div className="project-meta"><span>02 / Infrastructure</span><span>2026</span></div>
                             <h3>Understanding infrastructure, hands-on.</h3>
-                            <p>Architected a Linux home server with Docker, multiple active environments, a media server, game server, and centralized dashboard.</p>
-                            <div className="tag-row"><span>Docker</span><span>Linux</span><span>AWS</span></div>
+                            <p>Built a Linux and Docker home lab with media and game services, a centralized dashboard, and PostgreSQL practice covering roles, migrations, and permissions.</p>
+                            <div className="tag-row"><span>Docker</span><span>Linux</span><span>PostgreSQL</span></div>
                         </article>
                         <article className="project-card project-small">
                             <div className="project-icon"><FontAwesomeIcon icon={faCode} /></div>
@@ -95,6 +104,13 @@ const Layout = () => {
                             <h3>From client brief to shipped site.</h3>
                             <p>As product manager, owned QA and helped set click-through and SEO goals for a remote client’s WordPress launch, reaching at least 95/100 in Screaming Frog.</p>
                             <div className="tag-row"><span>WordPress</span><span>Figma</span><span>SEO</span></div>
+                        </article>
+                        <article className="project-card project-cloud">
+                            <div className="project-meta"><span>04 / AWS coursework · IS 404</span><span>Hands-on labs</span></div>
+                            <h3>From application to cloud deployment.</h3>
+                            <p>Deployed a Node.js app to Elastic Beanstalk with RDS PostgreSQL. Configured IAM, environment variables, DNS, ACM TLS, and health-check endpoints.</p>
+                            <div className="tag-row"><span>Elastic Beanstalk</span><span>RDS</span><span>IAM / ACM</span></div>
+                            <a className="text-link project-details-link" href="/projects">Explore all projects ↗</a>
                         </article>
                     </div>
                 </section>
@@ -104,7 +120,7 @@ const Layout = () => {
                     <div className="experience-list">
                         <div className="experience-item"><span className="experience-date">NOV 2025 — NOW</span><div><h3>Web Developer <small>BYU Alumni Relations</small></h3><p>Helped scope and coordinate a user-informed redesign and migration, streamlining scholarship review and automating data cleaning.</p></div></div>
                         <div className="experience-item"><span className="experience-date">SEP — DEC 2025</span><div><h3>Technical Product Manager Intern <small>Into the Doctors Lounge</small></h3><p>Owned QA, set click-through and SEO goals, and communicated remotely with a client to launch a functioning WordPress site.</p></div></div>
-                        <div className="experience-item"><span className="experience-date">JUL — NOV 2025</span><div><h3>IT Specialist <small>BYU FHSS Computing Services</small></h3><p>Diagnosed issues, communicated with non-technical users, and created repeatable solutions.</p></div></div>
+                        <div className="experience-item"><span className="experience-date">JUL — NOV 2025</span><div><h3>IT Specialist <small>BYU FHSS Computing Services</small></h3><p>Supported users across four buildings, deployed standardized system images, and resolved device, application, and network-access issues.</p></div></div>
                     </div>
                 </section>
 

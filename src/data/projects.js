@@ -1,5 +1,26 @@
 const projects = [
   {
+    title: 'Intex · Solomon Rise & Care', date: '2026', type: 'Full-stack application',
+    description: 'A Node.js and EJS web platform with an Android app, hosted on AWS, featuring role-based user management and Gemini-powered inquiry screening.',
+    details: 'Built a full-stack site using Node.js, JavaScript, and EJS alongside a companion Android app, with both hosted on AWS. My primary contribution was building user management and permissions, shaping how accounts and roles control access to the platform. I also integrated the Gemini API into the inquiry form to screen submissions for potential spam, phishing, or scam activity.',
+    tags: ['AWS', 'Node.js', 'User management', 'Permissions', 'Gemini API', 'EJS', 'Android', 'JavaScript'],
+    images: [
+      { src: '/Intex.png', alt: 'Solomon Rise & Care public website homepage' },
+      { src: '/Intex2.png', alt: 'About page for Solomon Rise & Care' },
+      { src: '/Intex3.png', alt: 'Inquiry form on the Solomon Rise & Care website' },
+      { src: '/Intex4.png', alt: 'Admin projects dashboard' },
+      { src: '/Intex5.png', alt: 'Admin user management screen showing roles and account permissions' },
+      { src: '/IntexMobile.png', alt: 'Mobile view of a Solomon Rise & Care project detail screen' },
+    ],
+  },
+  {
+    title: 'CougarCalc', date: '2026', type: 'Independent project',
+    description: 'A production-hosted calculator for quick math, with standard arithmetic controls and a calculation history.',
+    details: 'Built and deployed a classic calculator interface with standard arithmetic operations, expression entry, and a calculation history panel.',
+    tags: ['Calculator', 'Web app', 'Production deployment'],
+    images: [{ src: '/cougarCalc.png', alt: 'CougarCalc calculator interface with calculation history' }],
+  },
+  {
     title: 'Alumni Tools Site', date: '2025 — present', type: 'Product delivery',
     description: 'A user-informed React migration and connected reporting tools for 500+ users across 160+ alumni chapters.',
     details: 'Helped lead the initiation and ongoing process of a React migration, defining scope and weekly plans with Monday.com. Gathered requirements through user interviews and a Qualtrics survey, and mapped dashboard data flows with Figma and Lucidchart. Integrated three data sources using Oracle MySQL and Dremio for event planning, financial reporting, and chapter analytics. Helped replace an emailed-Excel scholarship workflow with on-site essay review, shared notes, allocation guidance, and automated data cleaning. Debugged legacy code and application logic to support the migration.',

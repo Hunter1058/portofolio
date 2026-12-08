@@ -48,7 +48,9 @@ h1 em, h2 em { color: var(--blue); font-family: inherit; font-style: normal; fon
 .orbit { display: none; }
 .orbit-one { transform: rotate(42deg); }
 .orbit-two { height: 160px; transform: rotate(42deg); width: 405px; }
-.hero-photo-placeholder { animation: photoFloat 5s ease-in-out 1.1s infinite alternate; align-items: center; background: linear-gradient(145deg, #203451, #17263b); border: 1px dashed rgba(244, 212, 77, .8); display: flex; flex-direction: column; height: 330px; justify-content: center; padding: 27px; position: relative; transform: rotate(-3deg); width: 265px; z-index: 1; }
+.hero-photo-placeholder { animation: photoFloat 5s ease-in-out 1.1s infinite alternate; background: #17263b; border: 1px solid rgba(244, 212, 77, .8); height: 330px; overflow: hidden; position: relative; transform: rotate(-3deg); width: 265px; z-index: 1; }
+.hero-portrait { height: 100%; inset: 0; object-fit: cover; object-position: center 25%; position: absolute; width: 100%; }
+.hero-photo-caption { background: linear-gradient(transparent, rgba(16, 28, 45, .96)); bottom: 0; display: flex; flex-direction: column; left: 0; padding: 70px 20px 20px; position: absolute; right: 0; z-index: 1; }
 @keyframes photoFloat { to { transform: translateY(-9px) rotate(1deg); } }
 .photo-placeholder-label { color: var(--yellow); font-size: .9rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .hero-photo-placeholder strong { color: var(--ink); font-size: 2.7rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.08; margin: 32px 0 10px; }
@@ -159,8 +161,8 @@ h2 span { color: var(--blue); }
 
 .project-cloud { background: #203451; grid-column: 1 / -1; }
 .project-details-link { display: inline-block; margin-top: 24px; }
-.hero-photo-placeholder { border-style: solid; }
-.hero-photo-placeholder strong { max-width: 180px; text-align: center; }
+.hero-photo-caption strong { color: #f4f7fb; font-size: 2.1rem; margin: 10px 0 4px; max-width: none; text-align: left; }
+.hero-photo-caption .photo-placeholder-hint { color: #e0e7f0; }
 .contact-email { overflow-wrap: anywhere; }
 @media (max-width: 700px) {
   .site-topbar.topbar { height: auto; padding: 22px 20px 0; }

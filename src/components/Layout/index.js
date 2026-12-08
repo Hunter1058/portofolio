@@ -50,9 +50,12 @@ const Layout = () => {
                         <div className="orbit orbit-one" />
                         <div className="orbit orbit-two" />
                         <div className="hero-photo-placeholder">
-                            <span className="photo-placeholder-label">Built on curiosity</span>
-                            <strong>Cloud. Data. Systems.</strong>
-                            <span className="photo-placeholder-hint">From application to infrastructure</span>
+                            <img className="hero-portrait" src="/HunterPotter.PNG" alt="Portrait of Hunter Potter" />
+                            <div className="hero-photo-caption">
+                                <span className="photo-placeholder-label">Built on curiosity</span>
+                                <strong>Cloud. Data. Systems.</strong>
+                                <span className="photo-placeholder-hint">From application to infrastructure</span>
+                            </div>
                         </div>
                     </div>
                 </section>

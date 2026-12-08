@@ -7,7 +7,17 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCloud, faServer, faLaptopCode, faCalendarDays } from '@fortawesome/free-solid-svg-icons';
 
 const projectIcons = [faLaptopCode, faServer, faLaptopCode, faCloud, faCalendarDays];
-const ProjectPreview = ({ project }) => <div className={`catalog-preview preview-${projects.indexOf(project) % 4}`} aria-hidden="true"><span className="preview-grid" /><FontAwesomeIcon icon={projectIcons[projects.indexOf(project)]} /><span className="preview-label">{project.tags[0]} / {project.tags[1]}</span></div>;
+const ProjectPreview = ({ project }) => {
+    const projectIndex = projects.indexOf(project);
+    const image = project.images?.[0];
+    return <div className={`catalog-preview preview-${projectIndex % 4}`} aria-hidden="true">
+        {image ? <img className="preview-image" src={image.src} alt="" /> : <>
+            <span className="preview-grid" />
+            <FontAwesomeIcon icon={projectIcons[projectIndex % projectIcons.length]} />
+            <span className="preview-label">{project.tags[0]} / {project.tags[1]}</span>
+        </>}
+    </div>;
+};
 
 
 const Projects = () => {
@@ -61,7 +71,7 @@ const Projects = () => {
             <section className="project-modal" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="project-title" onClick={(event) => event.stopPropagation()}>
                 <button className="modal-close" onClick={() => setSelected(null)} aria-label="Close project details">×</button>
                 <ProjectPreview project={selected} />
-                <div className="modal-content"><p className="eyebrow">{selected.type} · {selected.date}</p><h2 id="project-title">{selected.title}</h2><p className="modal-summary">{selected.description}</p><h3>About the project</h3><p>{selected.details}</p><h3>Tools & skills</h3><div className="tag-row">{selected.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>{selected.url && <a className="modal-source" href={selected.url} target="_blank" rel="noreferrer">View source on GitHub ↗</a>}</div>
+                <div className="modal-content"><p className="eyebrow">{selected.type} · {selected.date}</p><h2 id="project-title">{selected.title}</h2><p className="modal-summary">{selected.description}</p><h3>About the project</h3><p>{selected.details}</p>{selected.images?.length > 1 && <div className="project-screenshots"><h3>Screenshots</h3><div className="project-screenshot-grid">{selected.images.slice(1).map((image) => <img key={image.src} src={image.src} alt={image.alt} />)}</div></div>}<h3>Tools & skills</h3><div className="tag-row">{selected.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>{selected.url && <a className="modal-source" href={selected.url} target="_blank" rel="noreferrer">View source on GitHub ↗</a>}</div>
             </section>
         </div>}
     </main>;

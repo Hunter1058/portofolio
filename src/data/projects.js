@@ -1,9 +1,13 @@
 const projects = [
   {
     title: 'Intex · Solomon Rise & Care', date: '2026', type: 'Full-stack application',
-    description: 'A Node.js and EJS web platform with an Android app, hosted on AWS, featuring role-based user management and Gemini-powered inquiry screening.',
-    details: 'Built a full-stack site using Node.js, JavaScript, and EJS alongside a companion Android app, with both hosted on AWS. My primary contribution was building user management and permissions, shaping how accounts and roles control access to the platform. I also integrated the Gemini API into the inquiry form to screen submissions for potential spam, phishing, or scam activity.',
-    tags: ['AWS', 'Node.js', 'User management', 'Permissions', 'Gemini API', 'EJS', 'Android', 'JavaScript'],
+    description: 'A public website and staff platform for a nonprofit serving families in the Solomon Islands, with tools for partner inquiries, project management, and field reporting.',
+    details: [
+      'My BYU INTEX team built this platform for Solomon Rise & Care Association, which supports education, home repairs, clean water, and emergency assistance in the Solomon Islands. We wanted to make it easier for people to learn about the work and get involved, while giving staff a shared place to manage projects and review updates from the field.',
+      'I set up the initial Express and EJS site structure and built the user management tools. Administrators could review access requests, set up accounts, and assign roles that controlled what people could access. I also built the workflow for tracking and following up on partner inquiries and integrated the Gemini API to flag possible spam or scams for staff review.',
+      'I worked on offline drafts and sync for the mobile field workspace so staff could write reports when they had limited internet access. I connected report photos to private Amazon S3 storage and built review tools that let staff approve reports or send them back with feedback. I also helped troubleshoot sign-in and PostgreSQL permissions during the AWS deployment.',
+    ],
+    tags: ['Node.js', 'PostgreSQL', 'AWS', 'Express', 'EJS', 'Amazon S3', 'Role-based access', 'Gemini API', 'Offline sync'],
     images: [
       { src: '/Intex.png', alt: 'Solomon Rise & Care public website homepage' },
       { src: '/Intex2.png', alt: 'About page for Solomon Rise & Care' },
@@ -14,42 +18,68 @@ const projects = [
     ],
   },
   {
-    title: 'CougarCalc', date: '2026', type: 'Independent project',
-    description: 'A production-hosted calculator for quick math, with standard arithmetic controls and a calculation history.',
-    details: 'Built and deployed a classic calculator interface with standard arithmetic operations, expression entry, and a calculation history panel.',
-    tags: ['Calculator', 'Web app', 'Production deployment'],
-    images: [{ src: '/cougarCalc.png', alt: 'CougarCalc calculator interface with calculation history' }],
+    title: 'Gather · Local events', date: 'IS 401 coursework', type: 'Product discovery & delivery',
+    description: 'A campus events site that brings together listings from five BYU sources so students can find activities and make plans with friends.',
+    details: [
+      'My team of four wanted to make it easier for students to find things to do on campus and invite friends along. We compared a few ideas, wrote a product requirements document, and built Gather in weekly Scrum sprints. Students can browse campus events, bookmark them, RSVP, and send events to friends.',
+      'I worked on mobile layouts, event filters, and the sharing flow, including sending events to friends within Gather. I also added tracking for event views and shares so our team could measure how people used those features. We built the site with Node.js and Supabase and used Cheerio to import event listings.',
+    ],
+    tags: ['Node.js', 'Supabase', 'Scrum', 'PostgreSQL', 'Cheerio', 'JavaScript', 'Product discovery', 'PRD'],
+    images: [
+      { src: '/gather-discover.jpg', alt: 'Gather Discover page with a featured event and recommendations' },
+      { src: '/gather-events.jpg', alt: 'Gather Events page with search, filters, and upcoming BYU events' },
+      { src: '/gather-calendar.jpg', alt: 'Gather Calendar page showing campus events in a monthly grid' },
+    ],
+    url: 'https://github.com/Hunter1058/Gather-IS401Product',
   },
   {
     title: 'Alumni Tools Site', date: '2025 — present', type: 'Product delivery',
-    description: 'A user-informed React migration and connected reporting tools for 500+ users across 160+ alumni chapters.',
-    details: 'Helped lead the initiation and ongoing process of a React migration, defining scope and weekly plans with Monday.com. Gathered requirements through user interviews and a Qualtrics survey, and mapped dashboard data flows with Figma and Lucidchart. Integrated three data sources using Oracle MySQL and Dremio for event planning, financial reporting, and chapter analytics. Helped replace an emailed-Excel scholarship workflow with on-site essay review, shared notes, allocation guidance, and automated data cleaning. Debugged legacy code and application logic to support the migration.',
-    tags: ['React', 'MySQL', 'Dremio', 'Figma', 'Qualtrics'],
-  },
-  {
-    title: 'Personal infrastructure lab', date: '2026', type: 'Independent practice',
-    description: 'A Linux and Docker home lab for running services and practicing database administration.',
-    details: 'Architected a Linux home server with Docker, multiple active environments, media and game services, and a centralized dashboard. Practiced PostgreSQL administration through roles, migrations, and permissions, building hands-on experience with service configuration and database access controls.',
-    tags: ['Linux', 'Docker', 'PostgreSQL', 'Access controls'],
+    description: 'A redesign of BYU’s chapter tools in React, supporting 500+ users across 160+ alumni chapters.',
+    details: [
+      'I helped scope and plan the migration, interviewed users across five chapters, and ran a Qualtrics survey to learn where the old site slowed them down. I used that feedback and mapped how data reached the dashboard to help redesign it around the tools people used most.',
+      'I integrated three data sources using MySQL and Dremio to support event planning, financial reporting, and chapter analytics. I also helped move scholarship review out of emailed Excel spreadsheets and into the site, where reviewers could read essays, share notes, and get guidance on award allocations. We automated data cleanup as part of that workflow.',
+    ],
+    tags: ['React', 'MySQL', 'Dremio', 'Figma', 'Qualtrics', 'Lucidchart'],
+    images: [
+      { src: '/alumni-dashboard.jpg', alt: 'Alumni Tools chapter dashboard with finances, progress, and quick links' },
+      { src: '/alumni-grant-review.jpg', alt: 'Alumni Tools grant review page with essay filters and review instructions' },
+      { src: '/alumni-user-management.jpg', alt: 'Alumni Tools user management page with account summaries and a searchable directory' },
+    ],
   },
   {
     title: 'Doctors Lounge website', date: 'Sep — Dec 2025', type: 'Client implementation',
-    description: 'A three-month client engagement taking a consulting website from requirements to launch.',
-    details: 'Served as technical product manager and owned quality assurance for a WordPress website for a medical residency consulting business. Translated client requirements into Figma mockups, improved checkout to reduce customer steps, and coordinated remote delivery. Implemented technical SEO and analytics tracking, set click-through and checkout goals, and helped the site reach at least 95/100 in Screaming Frog SEO scoring.',
-    tags: ['WordPress', 'Figma', 'Quality assurance', 'SEO', 'Analytics'],
+    description: 'A WordPress launch for a medical residency consulting business, with a simpler checkout and tools to track site performance.',
+    details: [
+      'As the technical product manager, I coordinated the project with the client over three months and owned quality assurance before launch. I turned their requirements into Figma mockups and helped simplify checkout so customers had fewer steps to complete a purchase.',
+      'I set goals for how easily visitors could reach key pages and checkout, audited the site with Screaming Frog, and set up tracking with Google Analytics and Search Console.',
+    ],
+    tags: ['WordPress', 'Figma', 'Quality assurance', 'Screaming Frog', 'SEO', 'Google Analytics', 'Search Console'],
   },
   {
     title: 'AWS application deployment', date: 'IS 404 coursework', type: 'Cloud infrastructure labs',
-    description: 'Deployed a Node.js application on Elastic Beanstalk with an RDS PostgreSQL database.',
-    details: 'Completed hands-on AWS Cloud Infrastructure (IS 404) labs deploying a Node.js application to Elastic Beanstalk and connecting it to Amazon RDS PostgreSQL. Configured IAM, application environment variables, DNS, ACM TLS, and health-check endpoints. This coursework connects application deployment, managed databases, access configuration, and HTTPS in a working cloud environment.',
-    tags: ['AWS', 'Elastic Beanstalk', 'RDS PostgreSQL', 'IAM', 'ACM', 'Node.js'],
+    description: 'The infrastructure behind CougarCalc’s deployment, from load balancing and HTTPS to a managed PostgreSQL database.',
+    details: [
+      'I deployed CougarCalc to a load-balanced Elastic Beanstalk environment and connected it to Amazon RDS PostgreSQL over verified TLS. I configured DNS and an ACM certificate for browser HTTPS, and used IAM and Secrets Manager to provide the app with database credentials.',
+      'I configured the environment to stream logs to CloudWatch and used separate checks to tell whether the app was running and whether it could reach its database.',
+    ],
+    tags: ['AWS', 'Elastic Beanstalk', 'RDS PostgreSQL', 'IAM', 'ACM', 'Secrets Manager', 'CloudWatch', 'Node.js'],
   },
   {
-    title: 'Gather · Local events', date: 'IS 401 coursework', type: 'Product discovery & delivery',
-    description: 'A local events discovery site designed to help people find activities, be more social, and meet new friends.',
-    details: 'Worked in a team of four to identify a pain point: helping people become aware of local activities and events where they can socialize and meet new friends. We proposed possible solutions, selected an approach, and created a product requirements document (PRD) and supporting requirements. Using Scrum with weekly sprints, we built and completed the Gather site to our specification. The implementation brings together listings from five BYU event sources and includes authentication, bookmarks, and RSVPs. Built with a Node.js server, Supabase PostgreSQL and authentication, and Cheerio event-import scripts.',
-    tags: ['Product discovery', 'PRD', 'Scrum', 'Node.js', 'Supabase', 'PostgreSQL', 'JavaScript', 'Cheerio'],
-    url: 'https://github.com/Hunter1058/Gather-IS401Product',
+    title: 'CougarCalc', date: 'IS 404 coursework', type: 'Course project',
+    description: 'A browser calculator with saved history that I used to practice collaborating in Git, deploying to AWS, and checking that the app worked end to end.',
+    details: [
+      'I started with the Express calculator provided in IS 404. It evaluates arithmetic expressions and saves a separate calculation history for each browser. That gave me a simple way to check the full setup after deployment: enter an expression, get the right answer, and see it show up in the saved history.',
+      'For the Git lab, I updated the calculator’s header to identify our team. A classmate and I made overlapping edits on separate branches, worked through the merge conflicts, and combined our changes through pull requests. It was a chance to practice what happens when two people edit the same part of a shared codebase.',
+      'On AWS, I configured the app’s PostgreSQL role to read and add history entries. I used the app’s health checks to tell whether the web server was running and whether the database was ready. The distinction mattered because the calculator could still return an answer when it couldn’t save the result.',
+    ],
+    tags: ['Git', 'Express', 'PostgreSQL', 'GitHub', 'Node.js', 'AWS'],
+    images: [{ src: '/cougarCalc.png', alt: 'CougarCalc calculator interface with calculation history' }],
+  },
+  {
+    title: 'Personal infrastructure lab', date: '2026', type: 'Independent practice',
+    description: 'A Linux home server where I run everyday services and practice managing infrastructure.',
+    details: 'I set up a Linux server and use Docker to run media and game servers alongside a dashboard that gives me one place to find them. I also use the lab to practice PostgreSQL administration by running migrations, creating roles, and configuring what each role can access.',
+    tags: ['Linux', 'Docker', 'PostgreSQL', 'Access controls'],
   },
 
 ];

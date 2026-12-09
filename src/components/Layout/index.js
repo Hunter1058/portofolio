@@ -91,27 +91,27 @@ const Layout = () => {
                             <div className="project-visual dashboard-visual"><div className="window-bar"><i /><i /><i /></div><div className="chart chart-a" /><div className="chart chart-b" /><div className="mini-panel" /></div>
                             <div className="project-meta"><span>01 / Product + Frontend</span><span>2025 — now</span></div>
                             <h3>Alumni Tools Site</h3>
-                            <p>Helping lead a user-informed React migration for 500+ people across 160 alumni chapters, integrating three data sources with MySQL and Dremio and streamlining scholarship review to replace emailed spreadsheets.</p>
+                            <p>I helped lead a React redesign for 500+ users across 160+ BYU alumni chapters. We moved scholarship review from emailed spreadsheets into the site.</p>
                             <div className="tag-row"><span>React</span><span>MySQL</span><span>Dremio</span></div>
                         </article>
                         <article className="project-card project-dark">
                             <div className="project-visual server-visual"><div className="server-rack"><i /><i /><i /><i /></div><div className="server-orbit" /></div>
                             <div className="project-meta"><span>02 / Infrastructure</span><span>2026</span></div>
-                            <h3>Understanding infrastructure, hands-on.</h3>
-                            <p>Built a Linux and Docker home lab with media and game services, a centralized dashboard, and PostgreSQL practice covering roles, migrations, and permissions.</p>
+                            <h3>Personal infrastructure lab</h3>
+                            <p>I run media and game servers on a Linux machine with Docker and use the same setup to practice PostgreSQL migrations and permissions.</p>
                             <div className="tag-row"><span>Docker</span><span>Linux</span><span>PostgreSQL</span></div>
                         </article>
                         <article className="project-card project-small">
                             <div className="project-icon"><FontAwesomeIcon icon={faCode} /></div>
                             <div className="project-meta"><span>03 / Client delivery</span><span>2025</span></div>
-                            <h3>From client brief to shipped site.</h3>
-                            <p>As product manager, owned QA and helped set click-through and SEO goals for a remote client’s WordPress launch, reaching at least 95/100 in Screaming Frog.</p>
+                            <h3>Doctors Lounge website</h3>
+                            <p>I managed a WordPress launch for a medical residency consulting client, owned QA, and helped make checkout simpler.</p>
                             <div className="tag-row"><span>WordPress</span><span>Figma</span><span>SEO</span></div>
                         </article>
                         <article className="project-card project-cloud">
                             <div className="project-meta"><span>04 / AWS coursework · IS 404</span><span>Hands-on labs</span></div>
-                            <h3>From application to cloud deployment.</h3>
-                            <p>Deployed a Node.js app to Elastic Beanstalk with RDS PostgreSQL. Configured IAM, environment variables, DNS, ACM TLS, and health-check endpoints.</p>
+                            <h3>Deploying CougarCalc on AWS</h3>
+                            <p>I deployed CougarCalc to a load-balanced Elastic Beanstalk environment with RDS PostgreSQL, HTTPS, and CloudWatch logs.</p>
                             <div className="tag-row"><span>Elastic Beanstalk</span><span>RDS</span><span>IAM / ACM</span></div>
                             <a className="text-link project-details-link" href="/projects">Explore all projects ↗</a>
                         </article>

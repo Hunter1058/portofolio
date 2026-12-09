@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 
 afterEach(() => window.history.replaceState({}, '', '/'));
@@ -6,7 +6,7 @@ afterEach(() => window.history.replaceState({}, '', '/'));
 test('home shows cloud coursework and working section destinations', () => {
   render(<App />);
   expect(screen.getByText(/I'm Hunter Potter/i)).toBeInTheDocument();
-  expect(screen.getByRole('heading', { name: /From application to cloud deployment/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /Deploying CougarCalc on AWS/i })).toBeInTheDocument();
   expect(screen.getByRole('img', { name: 'Portrait of Hunter Potter' })).toHaveAttribute('src', '/HunterPotter.PNG');
   ['work', 'story', 'contact'].forEach((id) => expect(document.getElementById(id)).not.toBeNull());
 });
@@ -34,18 +34,44 @@ test('catalog consolidates alumni work and opens accessible AWS details', () => 
   expect(document.body.style.overflow).toBe('');
 });
 
-test('catalog shows Intex and CougarCalc screenshots and highlights Intex features', () => {
+test('projects with multiple screenshots show one image at a time and wrap around', () => {
   window.history.replaceState({}, '', '/projects');
   render(<App />);
   const intexCard = screen.getByRole('button', { name: /Intex · Solomon Rise & Care/i });
   expect(intexCard.querySelector('img')).toHaveAttribute('src', '/Intex.png');
-  expect(screen.getByRole('button', { name: /CougarCalc/i }).querySelector('img')).toHaveAttribute('src', '/cougarCalc.png');
+  const cougarCalcCard = screen.getByRole('button', { name: /^Course project CougarCalc\b/i });
+  expect(cougarCalcCard.querySelector('img')).toHaveAttribute('src', '/cougarCalc.png');
 
   fireEvent.click(intexCard);
   const dialog = screen.getByRole('dialog');
-  expect(dialog).toHaveTextContent(/building user management and permissions/i);
+  expect(dialog).toHaveTextContent(/review access requests, set up accounts, and assign roles/i);
   expect(dialog).toHaveTextContent(/Gemini API/i);
-  expect(screen.getByAltText('Admin user management screen showing roles and account permissions')).toBeInTheDocument();
+  const gallery = within(dialog).getByRole('region', { name: 'Screenshots' });
+  const slides = within(gallery);
+  const next = slides.getByRole('button', { name: 'Next screenshot' });
+  const previous = slides.getByRole('button', { name: 'Previous screenshot' });
+  expect(slides.getByRole('img')).toHaveAttribute('src', '/Intex.png');
+  fireEvent.click(next);
+  expect(slides.getByRole('img')).toHaveAttribute('src', '/Intex2.png');
+  expect(slides.getByRole('status')).toHaveTextContent('2 / 6');
+  fireEvent.click(previous);
+  fireEvent.click(previous);
+  expect(slides.getByRole('img')).toHaveAttribute('src', '/IntexMobile.png');
+  fireEvent.click(next);
+  expect(slides.getByRole('img')).toHaveAttribute('src', '/Intex.png');
+
+  fireEvent.keyDown(document, { key: 'Escape' });
+  const gatherCard = screen.getByRole('button', { name: /Gather · Local events/i });
+  expect(gatherCard.querySelector('img')).toHaveAttribute('src', '/gather-discover.jpg');
+  fireEvent.click(gatherCard);
+  const gatherSlides = within(within(screen.getByRole('dialog')).getByRole('region', { name: 'Screenshots' }));
+  expect(gatherSlides.getByRole('img')).toHaveAttribute('src', '/gather-discover.jpg');
+  fireEvent.click(gatherSlides.getByRole('button', { name: 'Next screenshot' }));
+  expect(gatherSlides.getByRole('img')).toHaveAttribute('src', '/gather-events.jpg');
+
+  fireEvent.keyDown(document, { key: 'Escape' });
+  fireEvent.click(cougarCalcCard);
+  expect(within(screen.getByRole('dialog')).queryByRole('button', { name: 'Next screenshot' })).not.toBeInTheDocument();
 });
 
 test('resume includes education, AWS coursework, and volunteer experience', () => {
